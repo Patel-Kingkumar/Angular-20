@@ -1,0 +1,19 @@
+<h5>crud operation</h5>
+<form [formGroup]="studentForm" (ngSubmit)="onDSubmit()">
+    <input placeholder="Enter Name" formControlName="name" />
+    <br /><br />
+    <input placeholder="Enter Email" formControlName="email" />
+    <br /><br />
+    <input placeholder="Enter Password" formControlName="password" />
+    <br /><br />
+    <button>Submit</button>
+</form>
+
+<!-- Display Students -->
+@for (student of allStudents; track student?.id ?? $index) {
+  <div>
+    @if (student) {
+      <p>{{ student.name }} - {{ student.email }}</p>
+    }
+  </div>
+}

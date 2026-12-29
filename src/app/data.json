@@ -1,0 +1,11 @@
+{
+  "students": [
+    {
+      "name": "King",
+      "email": "kingpatel@gamil.com",
+      "password": "King_12345",
+      "id": "4l8zkbKVdzw"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}
