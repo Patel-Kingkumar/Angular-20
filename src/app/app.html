@@ -1,46 +1,10 @@
-<h5>Reactive Form</h5>
-<form [formGroup]="studentForm">
-    <input type="text" placeholder="Enter Name" formControlName="name">
-    @if (
-        studentForm.get('name').invalid && studentForm.get('name').dirty || studentForm.get('name').touched
-    ) {
-        @if (
-            studentForm.get('name').hasError('required')
-        ) {
-
-            <div class="alert alert-danger">
-                Name is required.
-            </div>
-        }
-    }
+<h5>Template Driven Form</h5>
+<form #myForm="ngForm" (ngSubmit)="onSubmit(myForm)">
+    <input type="text" placeholder="Enter Name" ngModel name="name">
     <br /><br />
-    <input type="text" placeholder="Enter Email" formControlName="email">
-    @if (
-        studentForm.get('email').invalid && studentForm.get('email').dirty || studentForm.get('email').touched
-    ) {
-        @if (
-            studentForm.get('name').hasError('required')
-        ) {
-
-            <div class="alert alert-danger">
-                Email is required.
-            </div>
-        }
-    }
+    <input type="text" placeholder="Enter Email" ngModel name="email">
     <br /><br />
-    <input type="text" placeholder="Enter Password" formControlName="password">
-    @if (
-        studentForm.get('password').invalid && studentForm.get('password').dirty || studentForm.get('password').touched
-    ) {
-        @if (
-            studentForm.get('name').hasError('required')
-        ) {
-
-            <div class="alert alert-danger">
-                Password is required.
-            </div>
-        }
-    }
+    <input type="text" placeholder="Enter Password" ngModel name="password">
     <br /><br />
-    <button (click)="submitForm()" [disabled]="!studentForm.valid">Submit</button>
+    <button type="submit">Submit</button>
 </form>

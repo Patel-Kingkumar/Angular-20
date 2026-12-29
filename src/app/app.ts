@@ -1,34 +1,25 @@
 import { Component, OnInit, signal } from '@angular/core';
-import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { FormBuilder, FormGroup, FormsModule, NgForm, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterOutlet } from '@angular/router';
 
 @Component({
   selector: 'app-root',
-  imports: [ReactiveFormsModule],
+  imports: [FormsModule],
   templateUrl: './app.html',
   styleUrl: './app.scss'
 })
 export class App implements OnInit {
   
 
-  studentForm: FormGroup | any;
-
-  constructor(private fb: FormBuilder) {}
+ 
+  constructor() {}
 
   ngOnInit(): void {
-    this.initForm();
+    
   }
 
-  initForm() {
-    this.studentForm = this.fb.group({
-      name: ['', [Validators.required]],
-      email: ['', [Validators.required, Validators.email]],
-      password: ['', [Validators.required, Validators.minLength(6)]]
-    });
-  }
-
-  submitForm() {
-    console.log("form  : ", this.studentForm);
+  onSubmit(form: NgForm): void {
+    console.log(form.value);
   }
 
 }
