@@ -1,12 +1,13 @@
 import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { ChildComp } from './child-comp/child-comp';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  imports: [ChildComp],
   templateUrl: './app.html',
   styleUrl: './app.scss'
 })
 export class App {
-  protected readonly title = signal('state-management');
+  paraentTitle = "this is parent comnponent";
 }
