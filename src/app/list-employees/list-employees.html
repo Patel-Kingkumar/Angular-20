@@ -1,1 +1,146 @@
-<p>list-employees works!</p>
+
+<div class="container-fluid py-4">
+
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <h3 class="fw-bold mb-1">Employee Management</h3>
+      <p class="text-muted mb-0">Manage your employees</p>
+    </div>
+
+    <button class="btn btn-primary">
+      <i class="bi bi-plus-lg me-2"></i>
+      Add Employee
+    </button>
+  </div>
+
+  <div class="card border-0 shadow-sm">
+
+    <div class="card-header bg-white py-3">
+      <h5 class="fw-bold mb-0">Employee List</h5>
+    </div>
+
+    <div class="card-body">
+
+      <!-- Search and Filter -->
+      <div class="row g-3 mb-4">
+
+        <div class="col-md-5">
+          <input
+            type="text"
+            class="form-control"
+            placeholder="Search employee..."
+          >
+        </div>
+
+        <div class="col-md-3">
+          <select class="form-select">
+            <option value="">All Departments</option>
+            <option>Development</option>
+            <option>Design</option>
+            <option>HR</option>
+          </select>
+        </div>
+
+        <div class="col-md-3">
+          <select class="form-select">
+            <option value="">All Status</option>
+            <option>Active</option>
+            <option>Inactive</option>
+          </select>
+        </div>
+
+        <div class="col-md-1">
+          <button class="btn btn-outline-secondary w-100">
+            <i class="bi bi-arrow-counterclockwise"></i>
+          </button>
+        </div>
+
+      </div>
+
+      <!-- Employee Table -->
+      <div class="table-responsive">
+
+        <table class="table table-hover align-middle">
+
+          <thead class="table-light">
+            <tr>
+              <th>Employee</th>
+              <th>Email</th>
+              <th>Department</th>
+              <th>Designation</th>
+              <th>Joining Date</th>
+              <th>Status</th>
+              <th class="text-center">Actions</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr>
+              <td>
+                <div class="d-flex align-items-center gap-2">
+                  <div class="bg-primary-subtle text-primary rounded-circle p-2">
+                    RS
+                  </div>
+
+                  <div>
+                    <div class="fw-semibold">Rahul Sharma</div>
+                    <small class="text-muted">EMP001</small>
+                  </div>
+                </div>
+              </td>
+
+              <td>rahul@gmail.com</td>
+
+              <td>Development</td>
+
+              <td>Angular Developer</td>
+
+              <td>12 Jan 2024</td>
+
+              <td>
+                <span class="badge bg-success-subtle text-success">
+                  Active
+                </span>
+              </td>
+
+              <td class="text-center">
+                <button class="btn btn-sm btn-outline-primary me-2">
+                    Edit
+                </button>
+
+                <button class="btn btn-sm btn-outline-danger">
+                    Delete
+                </button>
+              </td>
+            </tr>
+          </tbody>
+
+        </table>
+
+      </div>
+
+      <!-- Pagination -->
+      <div class="d-flex justify-content-between align-items-center mt-3">
+        <small class="text-muted">
+          Showing 1 of 1 employee
+        </small>
+
+        <nav>
+          <ul class="pagination pagination-sm mb-0">
+            <li class="page-item disabled">
+              <a class="page-link">Previous</a>
+            </li>
+            <li class="page-item active">
+              <a class="page-link">1</a>
+            </li>
+            <li class="page-item disabled">
+              <a class="page-link">Next</a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+
+    </div>
+  </div>
+
+</div>
